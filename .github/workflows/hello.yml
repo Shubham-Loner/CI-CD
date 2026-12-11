@@ -1,0 +1,16 @@
+# workflows
+# parent 
+name : hello
+on: 
+  workflow_dispatch: 
+# jobs
+#should be insdie the workflows
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    # steps 
+    # should be inside the jobs
+    steps:
+      - name : say-hello-to-me
+      # actions
+        run : echo " hello dosto"
