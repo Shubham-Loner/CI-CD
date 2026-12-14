@@ -2,15 +2,15 @@ name : CD
 
 on :
   workflow_run:
-    workflows: [CICD]
-    types: completed
+    workflows: ["CICD"]
+    types: [completed]
 
 jobs : 
   deploy :
     runs-on: ubuntu-latest
     steps:
       - name : calling the CD
-        uses : actions/checkout@v7
+        uses : actions/checkout@v4
 
       - name: testing
         run: echo "CD deployes after the code clone"
