@@ -30,3 +30,7 @@ jobs:
     steps:
       - name : deploying the code 
         run : echo "Deploying the code"
+
+  calls-cd :
+    needs : build 
+    uses : ./.github/workflows/cd.yml
