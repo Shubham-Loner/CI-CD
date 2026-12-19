@@ -19,9 +19,19 @@ spec:
         app: node-app
 
     spec:
+      volumes:
+        - name: local-pvc
+          persistentVolumeClaim:
+            claimName: claim-volume
+
       containers:
         - name: node-dep
           image: shubhamcode1306/my-node-app
           ports:
             - containerPort: 3000
+
+          volumeMounts:
+            - name: local-pvc
+              mountPath: /app/data
+
 

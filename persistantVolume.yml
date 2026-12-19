@@ -1,0 +1,18 @@
+kind : PersistentVolume
+apiVersion : v1
+metadata : 
+  name : volume
+  labels:
+    app : local
+  namespace : default 
+spec : 
+  capacity :
+    storage : 1Gi
+  accessModes :
+  - ReadWriteOnce
+  storageClassName : local-storage
+  persistentVolumeReclaimPolicy : Retain
+  hostPath : 
+    path : /mnt/data 
+
+    
