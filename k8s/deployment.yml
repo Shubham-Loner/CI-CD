@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: node-deployment
+  namespace: default
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: node-app
+
+  template:
+    metadata:
+      labels:
+        app: node-app
+
+    spec:
+      volumes:
+        - name: local-pvc
+          persistentVolumeClaim:
+            claimName: claim-volume
+
+      containers:
+        - name: node-dep
+          # image: shubhamcode1306/my-node-app
+          image : nginx:latest
+          ports:
+            - containerPort: 3000
+
+          volumeMounts:
+            - name: local-pvc
+              mountPath: /app/data
