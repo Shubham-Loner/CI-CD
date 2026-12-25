@@ -26,7 +26,8 @@ spec:
 
       containers:
         - name: node-dep
-          image: shubhamcode1306/my-node-app
+          # image: shubhamcode1306/my-node-app
+          image : nginx:latest
           ports:
             - containerPort: 3000
 
